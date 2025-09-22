@@ -1,329 +1,226 @@
-# Codeguide Starter Fullstack
+# Financial Management Dashboard
 
-A modern web application starter template built with Next.js 15, featuring authentication, database integration, and dark mode support.
-
-## Tech Stack
-
-- **Framework:** [Next.js 15](https://nextjs.org/) (App Router with Turbopack)
-- **Language:** TypeScript
-- **Authentication:** [Better Auth](https://better-auth.com/)
-- **Database:** [Drizzle ORM](https://orm.drizzle.team/) with PostgreSQL
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **UI Components:** [shadcn/ui](https://ui.shadcn.com/) (New York style)
-- **Theme System:** [next-themes](https://github.com/pacocoursey/next-themes)
-- **Icons:** [Lucide React](https://lucide.dev/)
-
-## Prerequisites
-
-Before you begin, ensure you have the following:
-- Node.js 18+ installed
-- Docker and Docker Compose (for database setup)
-- Generated project documents from [CodeGuide](https://codeguide.dev/) for best development experience
-
-## Getting Started
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd codeguide-starter-fullstack
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   # or
-   yarn install
-   # or
-   pnpm install
-   ```
-
-3. **Environment Variables Setup**
-   - Copy the `.env.example` file to `.env`:
-     ```bash
-     cp .env.example .env
-     ```
-   - The default values work with Docker setup, modify as needed
-
-4. **Start the development server**
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   # or
-   pnpm dev
-   ```
-
-5. **Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.**
-
-## Configuration
-
-### Option 1: Docker Setup (Recommended)
-1. **Start PostgreSQL with Docker:**
-   ```bash
-   npm run db:up
-   ```
-   This starts PostgreSQL in a Docker container with default credentials.
-
-2. **Push database schema:**
-   ```bash
-   npm run db:push
-   ```
-
-### Option 2: Local Database Setup
-1. Create a PostgreSQL database locally
-2. Update your environment variables in `.env`:
-   ```env
-   DATABASE_URL=postgresql://username:password@localhost:5432/database_name
-   POSTGRES_DB=your_database_name
-   POSTGRES_USER=your_username
-   POSTGRES_PASSWORD=your_password
-   ```
-3. Run database migrations:
-   ```bash
-   npm run db:push
-   ```
-
-## Environment Variables
-
-Create a `.env` file in the root directory with the following variables:
-
-```env
-# Database Configuration (defaults work with Docker)
-DATABASE_URL=postgresql://postgres:postgres@localhost:5433/postgres
-POSTGRES_DB=postgres
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=postgres
-
-# Authentication
-BETTER_AUTH_SECRET=your_secret_key_here
-BETTER_AUTH_URL=http://localhost:3000
-NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
-```
+A comprehensive financial management application built with Next.js, Drizzle ORM, and PostgreSQL. This application helps companies track and manage expenses, income, assets, and investments in one integrated platform.
 
 ## Features
 
-- 🔐 Authentication with Better Auth (email/password)
-- 🗄️ PostgreSQL Database with Drizzle ORM
-- 🎨 40+ shadcn/ui components (New York style)
-- 🌙 Dark mode with system preference detection
-- 🚀 App Router with Server Components and Turbopack
-- 📱 Responsive design with TailwindCSS v4
-- 🎯 Type-safe database operations
-- 🔒 Modern authentication patterns
-- 🐳 Full Docker support with multi-stage builds
-- 🚀 Production-ready deployment configuration
+### 1. Main Dashboard
+- Overview of cash flow, net worth, profit/loss
+- Interactive charts & visualizations
+- Notifications & financial reminders
+
+### 2. Expense Management
+- Categorization (operational, salaries, utilities, etc.)
+- Receipt/document uploads
+- Budget vs. actual tracking
+- Approval workflow for large expenses
+
+### 3. Income Management
+- Invoice & client payment tracking
+- Income categorization
+- Revenue forecasting
+- Payment system integration (future)
+
+### 4. Asset Management
+- Asset catalog (properties, vehicles, equipment)
+- Value & depreciation tracking
+- Maintenance/insurance management
+- Asset transaction history
+
+### 5. Investment Management
+- Company portfolio tracking
+- ROI analysis & performance monitoring
+- Rebalancing alerts
+- Market data integration (future)
+
+### 6. Reporting & Analytics
+- Financial reports (monthly, quarterly, annual)
+- Custom report builder
+- Export to PDF/Excel
+- Tax preparation support
+
+## Tech Stack
+
+- **Frontend**: Next.js (App Router)
+- **Styling**: Tailwind CSS + shadcn/ui components
+- **Backend**: Next.js API Routes
+- **ORM**: Drizzle ORM
+- **Database**: PostgreSQL
+- **Authentication**: Better Auth (JWT/OAuth support)
+- **Validation**: Zod
+- **Containerization**: Docker + Docker Compose
+
+## Prerequisites
+
+- Node.js 18+
+- PostgreSQL
+- Docker (optional, for containerized development)
+
+## Getting Started
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd fin-dashboard
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Set up environment variables:
+```bash
+cp .env.example .env
+# Edit .env with your configuration
+```
+
+4. Set up the database:
+```bash
+# Start PostgreSQL with Docker
+npm run db:dev
+
+# Generate database schema
+npm run db:generate
+
+# Push schema to database
+npm run db:push
+```
+
+5. Start the development server:
+```bash
+npm run dev
+```
+
+6. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Project Structure
 
 ```
-codeguide-starter-fullstack/
-├── app/                        # Next.js app router pages
-│   ├── globals.css            # Global styles with dark mode
-│   ├── layout.tsx             # Root layout with providers
-│   └── page.tsx               # Main page
-├── components/                # React components
-│   └── ui/                    # shadcn/ui components (40+)
-├── db/                        # Database configuration
-│   ├── index.ts              # Database connection
-│   └── schema/               # Database schemas
-├── docker/                    # Docker configuration
-│   └── postgres/             # PostgreSQL initialization
-├── hooks/                     # Custom React hooks
-├── lib/                       # Utility functions
-│   ├── auth.ts               # Better Auth configuration
-│   └── utils.ts              # General utilities
-├── auth-schema.ts            # Authentication schema
-├── docker-compose.yml        # Docker services configuration
-├── Dockerfile                # Application container definition
-├── drizzle.config.ts         # Drizzle configuration
-└── components.json           # shadcn/ui configuration
+fin-dashboard/
+├── app/                 # Next.js app router pages
+│   ├── api/             # API routes
+│   ├── dashboard/       # Dashboard pages
+│   └── ...
+├── components/          # React components
+├── db/                  # Database schema and connection
+│   └── schema/          # Drizzle ORM schema files
+├── lib/                 # Utility functions and libraries
+└── public/              # Static assets
 ```
 
-## Database Integration
+## Database Schema
 
-This starter includes modern database integration:
+The application uses Drizzle ORM with the following main tables:
 
-- **Drizzle ORM** for type-safe database operations
-- **PostgreSQL** as the database provider
-- **Better Auth** integration with Drizzle adapter
-- **Database migrations** with Drizzle Kit
+- `user` - Authentication and user management
+- `transaction` - Income and expense transactions
+- `category` - Transaction categories
+- `asset` - Company assets with depreciation tracking
+- `investment` - Investment portfolio tracking
+- `budget` - Budget planning and tracking
+- `document` - Uploaded receipts and documents
 
-## Development Commands
+## API Routes
 
-### Application
-- `npm run dev` - Start development server with Turbopack
-- `npm run build` - Build for production with Turbopack
-- `npm start` - Start production server
-- `npm run lint` - Run ESLint
+All API routes are protected and require authentication:
 
-### Database
-- `npm run db:up` - Start PostgreSQL in Docker
-- `npm run db:down` - Stop PostgreSQL container
-- `npm run db:dev` - Start development PostgreSQL (port 5433)
-- `npm run db:dev-down` - Stop development PostgreSQL
-- `npm run db:push` - Push schema changes to database
-- `npm run db:generate` - Generate Drizzle migration files
-- `npm run db:studio` - Open Drizzle Studio (database GUI)
-- `npm run db:reset` - Reset database (drop all tables and recreate)
+- `GET /api/dashboard` - Dashboard summary data
+- `GET /api/transactions` - List transactions
+- `POST /api/transactions` - Create transaction
+- `PUT /api/transactions` - Update transaction
+- `DELETE /api/transactions` - Delete transaction
+- `GET /api/categories` - List categories
+- `POST /api/categories` - Create category
+- `PUT /api/categories` - Update category
+- `DELETE /api/categories` - Delete category
+- `GET /api/assets` - List assets
+- `POST /api/assets` - Create asset
+- `PUT /api/assets` - Update asset
+- `DELETE /api/assets` - Delete asset
+- `GET /api/investments` - List investments
+- `POST /api/investments` - Create investment
+- `PUT /api/investments` - Update investment
+- `DELETE /api/investments` - Delete investment
 
-### Styling with shadcn/ui
-- Pre-configured with 40+ shadcn/ui components in New York style
-- Components are fully customizable and use CSS variables for theming
-- Automatic dark mode support with next-themes integration
-- Add new components: `npx shadcn@latest add [component-name]`
+## Authentication & Authorization
 
-### Docker
-- `npm run docker:build` - Build application Docker image
-- `npm run docker:up` - Start full application stack (app + database)
-- `npm run docker:down` - Stop all containers
-- `npm run docker:logs` - View container logs
-- `npm run docker:clean` - Stop containers and clean up volumes
+The application uses Better Auth for authentication with role-based access control:
 
-## Docker Development
+- **Admin**: Full access to all features
+- **Finance**: Can manage transactions, assets, and investments
+- **Auditor**: Read-only access to financial data
 
-### Quick Start with Docker
+## Validation
+
+All data is validated using Zod both on the client and server side with centralized validation schemas in `lib/validation.ts`.
+
+## Deployment
+
+### With Docker
+
 ```bash
-# Start the entire stack (recommended for new users)
+# Build the Docker image
+npm run docker:build
+
+# Start all services
 npm run docker:up
 
 # View logs
 npm run docker:logs
 
-# Stop everything
+# Stop services
 npm run docker:down
 ```
 
-### Development Workflow
-```bash
-# Option 1: Database only (develop app locally)
-npm run db:up          # Start PostgreSQL
-npm run dev            # Start Next.js development server
+### Manual Deployment
 
-# Option 2: Full Docker stack
-npm run docker:up      # Start both app and database
+1. Set up a PostgreSQL database
+2. Configure environment variables
+3. Build the application:
+```bash
+npm run build
+```
+4. Start the application:
+```bash
+npm run start
 ```
 
-### Docker Services
+## Development
 
-The `docker-compose.yml` includes:
-
-- **postgres**: Main PostgreSQL database (port 5432)
-- **postgres-dev**: Development database (port 5433) - use `--profile dev`
-- **app**: Next.js application container (port 3000)
-
-### Docker Profiles
+### Database Migrations
 
 ```bash
-# Start development database on port 5433
-docker-compose --profile dev up postgres-dev -d
+# Generate migration files
+npm run db:generate
 
-# Or use the npm script
-npm run db:dev
+# Apply migrations
+npm run db:migrate
+
+# View database in Drizzle Studio
+npm run db:studio
 ```
 
-## Deployment
+### Code Quality
 
-### Production Deployment
+```bash
+# Run ESLint
+npm run lint
 
-#### Option 1: Docker Compose (VPS/Server)
-
-1. **Clone and setup on your server:**
-   ```bash
-   git clone <your-repo>
-   cd codeguide-starter-fullstack
-   cp .env.example .env
-   ```
-
-2. **Configure environment variables:**
-   ```bash
-   # Edit .env with production values
-   DATABASE_URL=postgresql://postgres:your_secure_password@postgres:5432/postgres
-   POSTGRES_DB=postgres
-   POSTGRES_USER=postgres
-   POSTGRES_PASSWORD=your_secure_password
-   BETTER_AUTH_SECRET=your-very-secure-secret-key
-   BETTER_AUTH_URL=https://yourdomain.com
-   NEXT_PUBLIC_BETTER_AUTH_URL=https://yourdomain.com
-   ```
-
-3. **Deploy:**
-   ```bash
-   npm run docker:up
-   ```
-
-#### Option 2: Container Registry (AWS/GCP/Azure)
-
-1. **Build and push image:**
-   ```bash
-   # Build the image
-   docker build -t your-registry/codeguide-starter-fullstack:latest .
-   
-   # Push to registry
-   docker push your-registry/codeguide-starter-fullstack:latest
-   ```
-
-2. **Deploy using your cloud provider's container service**
-
-#### Option 3: Vercel + External Database
-
-1. **Deploy to Vercel:**
-   ```bash
-   npm i -g vercel
-   vercel
-   ```
-
-2. **Add environment variables in Vercel dashboard:**
-   - `DATABASE_URL`: Your managed PostgreSQL connection string
-   - `BETTER_AUTH_SECRET`: Generate a secure secret
-   - `BETTER_AUTH_URL`: Your Vercel deployment URL
-
-3. **Setup database:**
-   ```bash
-   # Push schema to your managed database
-   npm run db:push
-   ```
-
-### Environment Variables for Production
-
-```env
-# Required for production
-DATABASE_URL=postgresql://user:password@host:port/database
-BETTER_AUTH_SECRET=generate-a-very-secure-32-character-key
-BETTER_AUTH_URL=https://yourdomain.com
-
-# Optional optimizations
-NODE_ENV=production
+# Run TypeScript compiler
+npx tsc --noEmit
 ```
-
-### Production Considerations
-
-- **Database**: Use managed PostgreSQL (AWS RDS, Google Cloud SQL, etc.)
-- **Security**: Generate strong secrets, use HTTPS
-- **Performance**: Enable Next.js output: 'standalone' for smaller containers
-- **Monitoring**: Add logging and health checks
-- **Backup**: Regular database backups
-- **SSL**: Terminate SSL at load balancer or reverse proxy
-
-### Health Checks
-
-The application includes basic health checks. You can extend them:
-
-```dockerfile
-# In Dockerfile, add health check
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD curl -f http://localhost:3000/api/health || exit 1
-```
-
-## AI Coding Agent Integration
-
-This starter is optimized for AI coding agents:
-
-- **Clear file structure** and naming conventions
-- **TypeScript integration** with proper type definitions
-- **Modern authentication** patterns
-- **Database schema** examples
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
-# codeguide-starter-fullstack
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run tests and linting
+5. Commit your changes
+6. Push to the branch
+7. Create a pull request
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.

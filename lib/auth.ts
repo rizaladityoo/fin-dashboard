@@ -16,4 +16,23 @@ export const auth = betterAuth({
     emailAndPassword: {
         enabled: true,
     },
+    plugins: [
+        {
+            id: "role-based-access",
+            hooks: {
+                before: [
+                    {
+                        matcher(context) {
+                            // Check if the request is for a protected route
+                            return context.path.startsWith("/dashboard");
+                        },
+                        handler(request) {
+                            // This would be implemented in the API routes
+                            return request;
+                        }
+                    }
+                ]
+            }
+        }
+    ]
 });
